@@ -1,0 +1,1435 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ملخص | المفاهيم التعليمية وتعلم المفهوم</title>
+<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Tajawal:wght@300;400;500;700;800;900&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #0b0c10;
+  --surface: #12141a;
+  --surface2: #1a1d26;
+  --border: rgba(255,255,255,0.07);
+  --text: #e8e6e0;
+  --muted: rgba(232,230,224,0.5);
+  --accent1: #c8a96e; /* gold */
+  --accent2: #5bb8a8; /* teal */
+  --accent3: #e07b6a; /* coral */
+  --accent4: #8b7fd4; /* purple */
+  --accent5: #6ab87a; /* green */
+  --glow1: rgba(200,169,110,0.15);
+  --glow2: rgba(91,184,168,0.15);
+  --radius: 18px;
+}
+
+* { margin:0; padding:0; box-sizing:border-box; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: 'Tajawal', sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  overflow-x: hidden;
+  line-height: 1.7;
+}
+
+/* ── NOISE TEXTURE ── */
+body::before {
+  content:'';
+  position:fixed; inset:0;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.04'/%3E%3C/svg%3E");
+  pointer-events:none; z-index:0;
+}
+
+/* ── SCROLLBAR ── */
+::-webkit-scrollbar { width:5px; }
+::-webkit-scrollbar-track { background: var(--bg); }
+::-webkit-scrollbar-thumb { background: var(--accent1); border-radius:10px; }
+
+/* ── NAV ── */
+nav {
+  position: fixed; top:0; right:0; left:0; z-index:100;
+  padding: 16px 40px;
+  display: flex; align-items:center; justify-content:space-between;
+  background: rgba(11,12,16,0.85);
+  backdrop-filter: blur(20px);
+  border-bottom: 1px solid var(--border);
+  transition: all 0.3s;
+}
+.nav-logo {
+  font-family: 'Amiri', serif;
+  font-size: 1.3rem;
+  color: var(--accent1);
+  letter-spacing: 1px;
+}
+.nav-links {
+  display:flex; gap:8px; flex-wrap:wrap;
+}
+.nav-links a {
+  color: var(--muted);
+  text-decoration:none;
+  font-size:0.85rem;
+  padding: 6px 14px;
+  border-radius: 50px;
+  border: 1px solid transparent;
+  transition: all 0.25s;
+}
+.nav-links a:hover {
+  color: var(--accent1);
+  border-color: var(--accent1);
+}
+
+/* ── HERO ── */
+.hero {
+  min-height: 100vh;
+  display:flex; flex-direction:column;
+  align-items:center; justify-content:center;
+  padding: 120px 24px 80px;
+  position:relative; overflow:hidden;
+  text-align:center;
+}
+
+/* animated gradient orbs */
+.orb {
+  position:absolute; border-radius:50%;
+  filter: blur(80px);
+  animation: orbFloat 12s ease-in-out infinite;
+  pointer-events:none;
+}
+.orb1 { width:500px; height:500px; background:rgba(200,169,110,0.12); top:-100px; right:-150px; animation-delay:0s; }
+.orb2 { width:400px; height:400px; background:rgba(91,184,168,0.1); bottom:-80px; left:-100px; animation-delay:4s; }
+.orb3 { width:300px; height:300px; background:rgba(139,127,212,0.1); top:40%; left:30%; animation-delay:8s; }
+
+@keyframes orbFloat {
+  0%,100% { transform: translate(0,0) scale(1); }
+  50% { transform: translate(30px,-40px) scale(1.1); }
+}
+
+/* grid lines bg */
+.hero-grid {
+  position:absolute; inset:0; pointer-events:none;
+  background-image:
+    linear-gradient(rgba(200,169,110,0.04) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(200,169,110,0.04) 1px, transparent 1px);
+  background-size: 60px 60px;
+  mask-image: radial-gradient(ellipse at center, black 30%, transparent 80%);
+}
+
+.hero-tag {
+  display:inline-flex; align-items:center; gap:8px;
+  background: rgba(200,169,110,0.1);
+  border: 1px solid rgba(200,169,110,0.3);
+  color: var(--accent1);
+  font-size:0.8rem; font-weight:700;
+  padding: 6px 18px; border-radius:50px;
+  letter-spacing:2px; text-transform:uppercase;
+  margin-bottom:28px;
+  animation: fadeUp 0.8s ease forwards;
+}
+
+.hero h1 {
+  font-family: 'Amiri', serif;
+  font-size: clamp(2.5rem, 6vw, 5rem);
+  font-weight: 700;
+  line-height:1.2;
+  max-width: 900px;
+  animation: fadeUp 1s ease forwards;
+}
+.hero h1 .gold { color: var(--accent1); }
+.hero h1 .teal { color: var(--accent2); }
+
+.hero-desc {
+  margin-top:20px;
+  color: var(--muted);
+  font-size:1.1rem;
+  max-width:600px;
+  animation: fadeUp 1.2s ease forwards;
+}
+
+.hero-pills {
+  display:flex; flex-wrap:wrap; gap:12px;
+  justify-content:center;
+  margin-top:50px;
+  animation: fadeUp 1.4s ease forwards;
+}
+.pill {
+  background: var(--surface2);
+  border: 1px solid var(--border);
+  color: var(--text);
+  padding: 10px 22px; border-radius:50px;
+  font-size:0.9rem; font-weight:500;
+  cursor:default; transition: all 0.3s;
+  position:relative; overflow:hidden;
+}
+.pill::before {
+  content:'';
+  position:absolute; inset:0;
+  background: linear-gradient(135deg, var(--accent1), var(--accent2));
+  opacity:0; transition:opacity 0.3s;
+}
+.pill:hover::before { opacity:0.1; }
+.pill:hover { border-color: var(--accent1); color:var(--accent1); transform:translateY(-2px); }
+
+.scroll-hint {
+  margin-top:60px;
+  display:flex; flex-direction:column; align-items:center; gap:8px;
+  color: var(--muted); font-size:0.8rem;
+  animation: fadeUp 1.6s ease forwards;
+}
+.scroll-line {
+  width:1px; height:50px;
+  background: linear-gradient(to bottom, var(--accent1), transparent);
+  animation: scrollPulse 2s ease infinite;
+}
+@keyframes scrollPulse {
+  0%,100% { opacity:0.3; transform:scaleY(0.8); }
+  50% { opacity:1; transform:scaleY(1); }
+}
+
+@keyframes fadeUp {
+  from { opacity:0; transform:translateY(30px); }
+  to { opacity:1; transform:translateY(0); }
+}
+
+/* ── CHAPTER DIVIDER ── */
+.chapter-divider {
+  display:flex; align-items:center; gap:20px;
+  padding: 0 40px; margin-bottom:60px;
+  max-width:1200px; margin-left:auto; margin-right:auto;
+}
+.ch-line { flex:1; height:1px; background: linear-gradient(to left, var(--accent1), transparent); }
+.ch-line.right { background: linear-gradient(to right, var(--accent1), transparent); }
+.ch-badge {
+  background: linear-gradient(135deg, var(--accent1), #e8c97a);
+  color: var(--bg);
+  font-weight:900; font-size:0.85rem;
+  padding: 10px 28px; border-radius:50px;
+  white-space:nowrap; letter-spacing:1px;
+}
+
+/* ── SECTIONS ── */
+.section {
+  padding: 80px 24px;
+  max-width: 1200px;
+  margin: 0 auto;
+  position:relative; z-index:1;
+}
+
+.sec-eyebrow {
+  display:inline-flex; align-items:center; gap:8px;
+  color: var(--accent1);
+  font-size:0.75rem; font-weight:700;
+  letter-spacing:3px; text-transform:uppercase;
+  margin-bottom:14px;
+}
+.sec-eyebrow::before {
+  content:'';
+  width:30px; height:2px;
+  background: var(--accent1);
+  display:inline-block;
+}
+
+.sec-title {
+  font-family:'Amiri', serif;
+  font-size: clamp(1.8rem, 4vw, 2.8rem);
+  font-weight:700; line-height:1.2;
+  margin-bottom:14px;
+}
+.sec-sub {
+  color: var(--muted);
+  font-size:1rem;
+  max-width:650px;
+  margin-bottom:50px;
+}
+
+/* ── REVEAL ANIMATION ── */
+.reveal {
+  opacity:0; transform:translateY(24px);
+  transition: opacity 0.7s ease, transform 0.7s ease;
+}
+.reveal.visible { opacity:1; transform:translateY(0); }
+
+/* ── DEFINITION CARD ── */
+.def-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 36px 40px;
+  position:relative; overflow:hidden;
+  margin-bottom:30px;
+}
+.def-card::before {
+  content:'';
+  position:absolute; top:0; right:0;
+  width:4px; height:100%;
+  background: linear-gradient(to bottom, var(--accent1), transparent);
+}
+.def-card .quote-mark {
+  font-family:'Amiri', serif;
+  font-size:5rem; line-height:1;
+  color: var(--accent1); opacity:0.15;
+  position:absolute; top:10px; left:20px;
+}
+.def-card p {
+  font-size:1.05rem; line-height:1.9;
+  position:relative; z-index:1;
+}
+.def-card .source {
+  margin-top:16px;
+  color: var(--accent1);
+  font-size:0.85rem; font-weight:700;
+  position:relative; z-index:1;
+}
+
+/* ── TRIANGLE DIAGRAM ── */
+.triangle-section {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 28px;
+  padding: 50px 40px;
+  margin-bottom:30px;
+  position:relative; overflow:hidden;
+}
+.triangle-section::after {
+  content:'';
+  position:absolute; bottom:-80px; left:-80px;
+  width:300px; height:300px;
+  border-radius:50%;
+  background: var(--glow2);
+  pointer-events:none;
+}
+.triangle-viz {
+  display:flex; justify-content:center;
+  margin: 40px 0;
+}
+.tri-wrap {
+  position:relative;
+  width:320px; height:280px;
+}
+.tri-node {
+  position:absolute;
+  background: var(--surface2);
+  border: 2px solid var(--accent1);
+  border-radius:14px;
+  padding: 14px 20px;
+  text-align:center;
+  font-weight:700; font-size:0.95rem;
+  color: var(--accent1);
+  min-width:110px;
+  transition: all 0.3s;
+}
+.tri-node:hover { background: rgba(200,169,110,0.15); transform:scale(1.05); }
+.tri-top { top:0; left:50%; transform:translateX(-50%); }
+.tri-bl { bottom:0; right:0; border-color:var(--accent2); color:var(--accent2); }
+.tri-bl:hover { background: rgba(91,184,168,0.15); }
+.tri-br { bottom:0; left:0; border-color:var(--accent3); color:var(--accent3); }
+.tri-br:hover { background: rgba(224,123,106,0.15); }
+.tri-node small { display:block; font-weight:400; font-size:0.75rem; opacity:0.7; margin-top:3px; }
+
+svg.tri-lines { position:absolute; inset:0; width:100%; height:100%; overflow:visible; }
+
+.axes-grid {
+  display:grid; grid-template-columns:repeat(auto-fit, minmax(280px, 1fr));
+  gap:16px; margin-top:10px;
+}
+.axis-card {
+  background: var(--surface2);
+  border: 1px solid var(--border);
+  border-radius:14px; padding:24px;
+  transition: all 0.3s;
+}
+.axis-card:hover { border-color: var(--accent2); transform:translateY(-3px); }
+.axis-card h4 { color:var(--accent2); font-size:1rem; margin-bottom:8px; }
+.axis-card p { color:var(--muted); font-size:0.9rem; }
+
+/* ── FEATURE GRID ── */
+.feat-grid {
+  display:grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap:20px;
+}
+.feat-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 28px;
+  transition: all 0.35s;
+  position:relative; overflow:hidden;
+}
+.feat-card::after {
+  content:'';
+  position:absolute; bottom:0; left:0;
+  height:2px; width:0;
+  transition: width 0.4s;
+}
+.feat-card:hover::after { width:100%; }
+.feat-card:hover { border-color: var(--border); transform:translateY(-4px); box-shadow: 0 20px 50px rgba(0,0,0,0.3); }
+.feat-icon { font-size:2rem; margin-bottom:14px; }
+.feat-card h3 { font-size:1.05rem; font-weight:700; margin-bottom:10px; }
+.feat-card p { color:var(--muted); font-size:0.9rem; line-height:1.7; }
+
+/* color variants */
+.c1::after { background:var(--accent1); }
+.c1:hover { background: rgba(200,169,110,0.06); }
+.c2::after { background:var(--accent2); }
+.c2:hover { background: rgba(91,184,168,0.06); }
+.c3::after { background:var(--accent3); }
+.c3:hover { background: rgba(224,123,106,0.06); }
+.c4::after { background:var(--accent4); }
+.c4:hover { background: rgba(139,127,212,0.06); }
+.c5::after { background:var(--accent5); }
+.c5:hover { background: rgba(106,184,122,0.06); }
+
+/* ── CONCEPT TABLE ── */
+.concept-table {
+  width:100%; border-collapse:collapse;
+  font-size:0.92rem;
+}
+.concept-table th {
+  background: rgba(200,169,110,0.1);
+  color:var(--accent1);
+  padding:14px 20px;
+  text-align:right;
+  font-weight:700;
+  border-bottom: 2px solid rgba(200,169,110,0.2);
+}
+.concept-table td {
+  padding:14px 20px;
+  border-bottom: 1px solid var(--border);
+  vertical-align:top;
+}
+.concept-table tr:last-child td { border-bottom:none; }
+.concept-table tr:hover td { background: rgba(255,255,255,0.02); }
+.concept-table .badge {
+  display:inline-block;
+  padding:3px 10px; border-radius:50px;
+  font-size:0.78rem; font-weight:700;
+  background: rgba(91,184,168,0.15);
+  color:var(--accent2);
+}
+
+/* ── ACCORDION ── */
+.accordion { display:flex; flex-direction:column; gap:10px; }
+.acc-item {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius:14px; overflow:hidden;
+  transition: border-color 0.3s;
+}
+.acc-item:hover { border-color: rgba(200,169,110,0.3); }
+.acc-head {
+  display:flex; justify-content:space-between; align-items:center;
+  padding:20px 24px; cursor:pointer;
+  font-weight:700; font-size:1rem;
+}
+.acc-head span { color:var(--accent1); font-size:1.2rem; transition:transform 0.3s; }
+.acc-item.open .acc-head span { transform:rotate(45deg); }
+.acc-body {
+  max-height:0; overflow:hidden;
+  transition: max-height 0.4s ease, padding 0.3s;
+  padding: 0 24px;
+  color:var(--muted); font-size:0.95rem; line-height:1.8;
+}
+.acc-item.open .acc-body { max-height:600px; padding:0 24px 24px; }
+.acc-body ul { margin-top:10px; padding-right:20px; }
+.acc-body ul li { margin-bottom:8px; }
+
+/* ── HIGHLIGHT BOX ── */
+.highlight-box {
+  background: linear-gradient(135deg, rgba(200,169,110,0.08), rgba(91,184,168,0.05));
+  border: 1px solid rgba(200,169,110,0.2);
+  border-radius: var(--radius);
+  padding: 32px 36px;
+  margin-bottom:30px;
+  position:relative;
+}
+.highlight-box .hb-label {
+  display:inline-block;
+  background: var(--accent1);
+  color: var(--bg);
+  font-size:0.75rem; font-weight:900;
+  padding:4px 14px; border-radius:50px;
+  letter-spacing:1px; text-transform:uppercase;
+  margin-bottom:14px;
+}
+.highlight-box p { font-size:1rem; line-height:1.85; }
+
+/* ── STATS ROW ── */
+.stats-row {
+  display:grid;
+  grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+  gap:16px; margin-bottom:40px;
+}
+.stat-box {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius:14px; padding:24px;
+  text-align:center;
+  transition: all 0.3s;
+}
+.stat-box:hover { border-color: var(--accent1); }
+.stat-num {
+  font-family:'Amiri', serif;
+  font-size:2.5rem; font-weight:700;
+  color: var(--accent1); display:block;
+}
+.stat-label { color:var(--muted); font-size:0.85rem; margin-top:6px; }
+
+/* ── LEVELS CARD ── */
+.levels {
+  display:grid; grid-template-columns:1fr 1fr;
+  gap:16px;
+}
+.level-card {
+  background: var(--surface2);
+  border: 1px solid var(--border);
+  border-radius:14px; padding:24px;
+  position:relative; overflow:hidden;
+}
+.level-card::before {
+  content: attr(data-n);
+  position:absolute; top:-10px; left:10px;
+  font-size:5rem; font-weight:900; opacity:0.04;
+  color:white; line-height:1;
+}
+.level-card h4 { color:var(--accent2); font-size:1rem; margin-bottom:10px; }
+.level-card p { color:var(--muted); font-size:0.9rem; }
+
+/* ── TRANSFER DIAGRAM ── */
+.transfer-flow {
+  display:flex; flex-direction:column; gap:0;
+  max-width:600px; margin:30px auto;
+}
+.tf-box {
+  background: var(--surface2);
+  border: 1px solid var(--border);
+  border-radius:14px; padding:20px 28px;
+  text-align:center;
+  font-weight:700;
+  transition: all 0.3s;
+}
+.tf-box:hover { border-color:var(--accent1); color:var(--accent1); }
+.tf-arrow {
+  display:flex; align-items:center; justify-content:center;
+  padding:6px 0;
+  color:var(--accent1); font-size:1.2rem;
+}
+.tf-tag {
+  font-size:0.75rem; font-weight:500;
+  color:var(--muted); margin-right:8px;
+}
+
+/* ── OBSTACLE GRID ── */
+.obs-grid {
+  display:grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap:16px; margin-top:20px;
+}
+.obs-card {
+  border-radius:14px; padding:24px;
+  border: 1px solid var(--border);
+  transition: all 0.3s;
+}
+.obs-card:hover { transform:translateY(-3px); box-shadow:0 12px 30px rgba(0,0,0,0.3); }
+.obs-card .obs-icon { font-size:1.8rem; margin-bottom:12px; }
+.obs-card h4 { font-size:0.95rem; font-weight:700; margin-bottom:8px; }
+.obs-card p { font-size:0.85rem; color:var(--muted); line-height:1.6; }
+.obs-pos { background: rgba(106,184,122,0.07); border-color: rgba(106,184,122,0.2); }
+.obs-neg { background: rgba(224,123,106,0.07); border-color: rgba(224,123,106,0.2); }
+.obs-pos h4 { color:var(--accent5); }
+.obs-neg h4 { color:var(--accent3); }
+
+/* ── CHAPTER 3 COLORS ── */
+.ch3 .sec-eyebrow { color:var(--accent2); }
+.ch3 .sec-eyebrow::before { background:var(--accent2); }
+.ch3 .feat-card h3 { color:var(--accent2); }
+
+/* ── CONCEPT TYPES GRID ── */
+.type-grid {
+  display:grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap:14px;
+}
+.type-card {
+  background: var(--surface2);
+  border: 1px solid var(--border);
+  border-radius:14px; padding:22px;
+  transition: all 0.3s;
+  cursor:default;
+}
+.type-card:hover { border-color:var(--accent2); transform:translateY(-3px); }
+.type-card .tc-num {
+  font-family:'Amiri', serif;
+  font-size:2rem; color:rgba(91,184,168,0.2);
+  font-weight:700; margin-bottom:4px;
+}
+.type-card h4 { font-size:0.95rem; font-weight:700; color:var(--accent2); margin-bottom:8px; }
+.type-card p { font-size:0.82rem; color:var(--muted); line-height:1.6; }
+.type-card .example {
+  display:inline-block; margin-top:10px;
+  background:rgba(91,184,168,0.1); color:var(--accent2);
+  padding:3px 10px; border-radius:50px; font-size:0.78rem;
+}
+
+/* ── STRATEGIES CARD ── */
+.strat-wrap {
+  display:grid; grid-template-columns:repeat(auto-fit, minmax(300px, 1fr));
+  gap:20px;
+}
+.strat-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius:var(--radius); padding:30px;
+  position:relative; overflow:hidden;
+}
+.strat-card .sc-num {
+  position:absolute; top:20px; left:24px;
+  font-family:'Amiri', serif;
+  font-size:3.5rem; color:rgba(255,255,255,0.03); font-weight:700;
+  line-height:1;
+}
+.strat-card h3 { font-size:1.1rem; font-weight:700; margin-bottom:16px; position:relative; z-index:1; }
+.strat-card ol, .strat-card ul { padding-right:18px; color:var(--muted); font-size:0.9rem; line-height:1.8; position:relative; z-index:1; }
+.strat-card ol li, .strat-card ul li { margin-bottom:6px; }
+
+/* ── IMPORTANCE GRID ── */
+.imp-list {
+  display:flex; flex-direction:column; gap:12px;
+}
+.imp-item {
+  display:flex; align-items:flex-start; gap:16px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius:12px; padding:18px 20px;
+  transition: all 0.3s;
+}
+.imp-item:hover { border-color:rgba(200,169,110,0.3); }
+.imp-dot {
+  width:8px; height:8px; border-radius:50%;
+  background:var(--accent1); flex-shrink:0; margin-top:8px;
+}
+.imp-item p { font-size:0.93rem; line-height:1.7; }
+
+/* ── FOOTER ── */
+footer {
+  background: var(--surface);
+  border-top: 1px solid var(--border);
+  padding: 50px 24px;
+  text-align:center;
+  position:relative; z-index:1;
+}
+.footer-logo {
+  font-family:'Amiri', serif;
+  font-size:1.5rem; color:var(--accent1);
+  margin-bottom:12px;
+}
+footer p { color:var(--muted); font-size:0.85rem; }
+
+/* ── CHAPTER BANNER ── */
+.chapter-banner {
+  background: var(--surface);
+  border-top: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
+  padding: 60px 24px;
+  text-align:center;
+  position:relative; overflow:hidden;
+}
+.chapter-banner::before {
+  content:'';
+  position:absolute; inset:0;
+  background: radial-gradient(ellipse at center, var(--glow1) 0%, transparent 70%);
+}
+.chapter-banner h2 {
+  font-family:'Amiri', serif;
+  font-size:clamp(1.8rem, 4vw, 3rem);
+  position:relative;
+}
+.chapter-banner p {
+  color:var(--muted); margin-top:10px;
+  font-size:1rem; position:relative;
+}
+
+.chapter-banner2::before {
+  background: radial-gradient(ellipse at center, var(--glow2) 0%, transparent 70%);
+}
+.chapter-banner2 h2 { color:var(--accent2); }
+
+/* ── FULL WIDTH CONTAINER ── */
+.full-w { max-width:1200px; margin:0 auto; padding:0 24px; }
+
+/* ── ERRORS GRID ── */
+.err-grid {
+  display:grid; grid-template-columns:repeat(auto-fit, minmax(220px, 1fr));
+  gap:16px;
+}
+.err-card {
+  background: rgba(224,123,106,0.06);
+  border: 1px solid rgba(224,123,106,0.2);
+  border-radius:14px; padding:24px;
+}
+.err-card h4 { color:var(--accent3); margin-bottom:10px; font-size:0.95rem; }
+.err-card p { color:var(--muted); font-size:0.87rem; line-height:1.6; }
+
+/* ── FACTORS ── */
+.factor-list {
+  display:grid; grid-template-columns:repeat(auto-fit, minmax(280px, 1fr));
+  gap:14px;
+}
+.factor-item {
+  display:flex; gap:14px; align-items:flex-start;
+  background: var(--surface); border:1px solid var(--border);
+  border-radius:12px; padding:18px 20px;
+  transition: all 0.3s;
+}
+.factor-item:hover { border-color:rgba(139,127,212,0.3); }
+.factor-num {
+  background: rgba(139,127,212,0.15);
+  color:var(--accent4);
+  width:32px; height:32px; flex-shrink:0;
+  border-radius:8px; display:flex;
+  align-items:center; justify-content:center;
+  font-weight:700; font-size:0.85rem;
+}
+.factor-item p { font-size:0.9rem; color:var(--muted); line-height:1.6; }
+.factor-item strong { color:var(--text); }
+
+/* ── SUMMARY SECTION ── */
+.summary-wrap {
+  background: linear-gradient(135deg, var(--surface), var(--surface2));
+  border: 1px solid var(--border);
+  border-radius:28px; padding:50px;
+  text-align:center; position:relative; overflow:hidden;
+}
+.summary-wrap::before {
+  content:'';
+  position:absolute; inset:0;
+  background: radial-gradient(ellipse at 50% 0%, rgba(200,169,110,0.08) 0%, transparent 60%);
+}
+.summary-wrap h2 {
+  font-family:'Amiri', serif;
+  font-size:clamp(1.6rem, 3.5vw, 2.5rem);
+  position:relative; margin-bottom:20px;
+}
+.summary-wrap p { color:var(--muted); max-width:700px; margin:0 auto; line-height:1.9; position:relative; font-size:1rem; }
+.sum-cards {
+  display:grid; grid-template-columns:repeat(auto-fit, minmax(200px, 1fr));
+  gap:16px; margin-top:40px;
+}
+.sum-card {
+  background: rgba(255,255,255,0.03);
+  border: 1px solid var(--border);
+  border-radius:14px; padding:24px;
+  position:relative;
+}
+.sum-card .sum-icon { font-size:2rem; margin-bottom:12px; }
+.sum-card h4 { font-size:0.95rem; font-weight:700; margin-bottom:8px; color:var(--accent1); }
+.sum-card p { font-size:0.85rem; color:var(--muted); line-height:1.6; }
+
+/* scrollbar on table */
+.table-wrap { overflow-x:auto; border-radius:var(--radius); }
+
+@media(max-width:768px) {
+  nav { padding:14px 20px; }
+  .nav-links { display:none; }
+  .levels { grid-template-columns:1fr; }
+  .tri-wrap { transform:scale(0.85); }
+}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">📚 ملخص الامتحان</div>
+  <div class="nav-links">
+    <a href="#ch2">الفصل الثاني</a>
+    <a href="#triangle">المثلث</a>
+    <a href="#contract">العقد</a>
+    <a href="#transfer">التحويل</a>
+    <a href="#ch3">الفصل الثالث</a>
+    <a href="#types">أنواع المفاهيم</a>
+    <a href="#strategies">الاستراتيجيات</a>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="orb orb1"></div>
+  <div class="orb orb2"></div>
+  <div class="orb orb3"></div>
+  <div class="hero-grid"></div>
+
+  <div class="hero-tag">🎓 ملخص شامل للامتحان</div>
+
+  <h1>
+    <span class="gold">المفاهيم التعليمية</span><br>
+    و<span class="teal">تعلّم المفهوم</span>
+  </h1>
+
+  <p class="hero-desc">ملخص مُنظَّم للفصل الثاني والثالث — كل ما تحتاجه في مكان واحد</p>
+
+  <div class="hero-pills">
+    <div class="pill">المثلث الديداكتيكي</div>
+    <div class="pill">العقد الديداكتيكي</div>
+    <div class="pill">التحويل الديداكتيكي</div>
+    <div class="pill">التصورات</div>
+    <div class="pill">العوائق التعليمية</div>
+    <div class="pill">أنواع المفاهيم</div>
+    <div class="pill">استراتيجيات المفاهيم</div>
+  </div>
+
+  <div class="scroll-hint">
+    <div class="scroll-line"></div>
+    <span>اسحب للأسفل</span>
+  </div>
+</section>
+
+<!-- ════════════════════════════════════ CHAPTER 2 ════════════════════════════════════ -->
+<div id="ch2" class="chapter-banner">
+  <div style="position:relative;">
+    <div class="sec-eyebrow" style="justify-content:center; margin-bottom:14px;">الفصل الثاني</div>
+    <h2 style="color:var(--accent1);">المفاهيم التعليمية</h2>
+    <p>المثلث الديداكتيكي · العقد · التحويل · التصورات · العوائق · الهدف العائق</p>
+  </div>
+</div>
+
+<!-- TRIANGLE -->
+<section id="triangle" class="section reveal">
+  <div class="sec-eyebrow">المحور الأول</div>
+  <h2 class="sec-title">المثلث الديداكتيكي <span style="color:var(--accent1);">Le Triangle Didactique</span></h2>
+  <p class="sec-sub">نموذج يمثّل الوضعية التعليمية بثلاثة أقطاب متفاعلة غير مستقلة</p>
+
+  <div class="triangle-section reveal">
+    <div class="triangle-viz">
+      <div class="tri-wrap">
+        <svg class="tri-lines" viewBox="0 0 320 280">
+          <line x1="160" y1="50" x2="270" y2="230" stroke="rgba(200,169,110,0.2)" stroke-width="1.5" stroke-dasharray="6,4"/>
+          <line x1="160" y1="50" x2="50"  y2="230" stroke="rgba(200,169,110,0.2)" stroke-width="1.5" stroke-dasharray="6,4"/>
+          <line x1="50"  y1="230" x2="270" y2="230" stroke="rgba(200,169,110,0.2)" stroke-width="1.5" stroke-dasharray="6,4"/>
+        </svg>
+        <div class="tri-node tri-top">المعرفة<small>Knowledge</small></div>
+        <div class="tri-node tri-bl">المعلم<small>Teacher</small></div>
+        <div class="tri-node tri-br">المتعلم<small>Learner</small></div>
+      </div>
+    </div>
+
+    <div class="axes-grid">
+      <div class="axis-card reveal">
+        <h4>① محور الإبستيمولوجيا</h4>
+        <p>يربط <strong>المعرفة ↔ المعلم</strong> — يتعلق بكيفية تحويل المعرفة للتدريس وإبستيمولوجيا المادة ومنهجيتها</p>
+      </div>
+      <div class="axis-card reveal">
+        <h4>② محور السيكولوجيا</h4>
+        <p>يربط <strong>المعرفة ↔ المتعلم</strong> — يتعلق بكيف يبني المتعلم معرفته والبنى المعرفية السابقة والتصورات</p>
+      </div>
+      <div class="axis-card reveal">
+        <h4>③ محور البيداغوجيا</h4>
+        <p>يربط <strong>المعلم ↔ المتعلم</strong> — يدرس شروط التدخل الديداكتيكي والعقد الديداكتيكي والتفويض</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTRACT -->
+<section id="contract" class="section">
+  <div class="reveal">
+    <div class="sec-eyebrow">المحور الثاني</div>
+    <h2 class="sec-title">العقد الديداكتيكي <span style="color:var(--accent1);">Le Contrat Didactique</span></h2>
+    <p class="sec-sub">مجموع السلوكات المنتظرة من المعلم والمتعلم داخل الوضعية التعليمية — Brousseau</p>
+  </div>
+
+  <div class="def-card reveal">
+    <div class="quote-mark">"</div>
+    <p>العقد الديداكتيكي هو مجموع القواعد الضمنية التي تحكم على كل شريك في العلاقة الديداكتيكية ما يتوجب عليه القيام به، وما سيكون موضع محاسبة أمام الآخر.</p>
+    <div class="source">— Brousseau</div>
+  </div>
+
+  <div class="feat-grid" style="margin-top:30px;">
+    <div class="feat-card c1 reveal">
+      <div class="feat-icon">🔒</div>
+      <h3 style="color:var(--accent1);">المظهر الضمني</h3>
+      <p>غير معلن صراحة — يحدد ما يلتزم به كل طرف بشكل ضمني. يجب ألا يكون الشفافية المبالغة سبباً في انهياره.</p>
+    </div>
+    <div class="feat-card c2 reveal">
+      <div class="feat-icon">⏱️</div>
+      <h3 style="color:var(--accent2);">المظهر اللاتماثلي</h3>
+      <p>الزمن بيد المعلم — له سلطة القرار في تنظيم التعليم وإيقاعه، لكن المتعلم هو من يبنيه في نهاية المطاف.</p>
+    </div>
+    <div class="feat-card c4 reveal">
+      <div class="feat-icon">⚡</div>
+      <h3 style="color:var(--accent4);">المظهر المتناقض</h3>
+      <p>المعلم يوفر مرجعية للوضعيات لكنه غير ملزم بالإجابة — إذا أجاب مباشرة يفوّت على التلميذ الفرصة الفكرية.</p>
+    </div>
+  </div>
+
+  <!-- Contract violations -->
+  <div style="margin-top:30px;" class="reveal">
+    <h3 style="font-size:1.2rem; margin-bottom:20px; color:var(--accent3);">⚠️ إشكالية خرق العقد</h3>
+    <div class="accordion">
+      <div class="acc-item">
+        <div class="acc-head" onclick="toggleAcc(this)">خرق العقد من طرف المعلم <span>+</span></div>
+        <div class="acc-body">
+          <ul>
+            <li>مبالغة المعلم في مساعدة التلميذ بما يُفوّت عليه الفرصة الفكرية</li>
+            <li>تغيير المنهج دون علم التلاميذ</li>
+            <li>عدم تصحيح الاختبارات أو تقديم نقاط حسب المزاج</li>
+            <li>السماح بالغش في الاختبارات</li>
+            <li>التهاون في عمله وتقاعسه عن أداء مهامه</li>
+          </ul>
+        </div>
+      </div>
+      <div class="acc-item">
+        <div class="acc-head" onclick="toggleAcc(this)">خرق العقد من طرف المتعلم <span>+</span></div>
+        <div class="acc-body">
+          <ul>
+            <li>عدم الاجتهاد وإهمال واجبات التعلم والالتزامات</li>
+            <li>عدم الانضباط والمواظبة والانتظام</li>
+            <li>الغش في الاختبارات والامتحانات</li>
+            <li>عدم احترام قواعد القسم والمدرسة</li>
+          </ul>
+        </div>
+      </div>
+      <div class="acc-item">
+        <div class="acc-head" onclick="toggleAcc(this)">آثار الخرق (أثر Topaze وأثر Jourdain) <span>+</span></div>
+        <div class="acc-body">
+          <p><strong style="color:var(--accent1);">أثر Topaze:</strong> المعلم يبالغ في مساعدة التلميذ عند مواجهة صعوبة، فيُغيّر الأمر الحاسم دون أن يشعر التلميذ بالحاجة للبناء المعرفي.</p>
+          <br>
+          <p><strong style="color:var(--accent2);">أثر Jourdain:</strong> المعلم يتجنب النقاش حول المعرفة ويُقدّم إجابات التلاميذ ولو كانت سطحية، وكأنها مؤشر على تمكّنهم العميق من المعرفة.</p>
+          <br>
+          <p><strong style="color:var(--accent4);">Métacognition:</strong> المعلم يتجاهل أسلوبه وشروحاته وأساليبه لمقاربة مفهوم معين، فيتكرر هذا الانزلاق مراراً.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TRANSFER -->
+<section id="transfer" class="section">
+  <div class="reveal">
+    <div class="sec-eyebrow">المحور الثالث</div>
+    <h2 class="sec-title">التحويل الديداكتيكي <span style="color:var(--accent1);">Le Transfer Didactique</span></h2>
+    <p class="sec-sub">مفهوم أطلقه Chevallard (1985) — تحويل المعرفة العلمية إلى معرفة قابلة للتدريس</p>
+  </div>
+
+  <div class="transfer-flow reveal">
+    <div class="tf-box" style="background:rgba(200,169,110,0.08); border-color:rgba(200,169,110,0.3);">
+      🔬 المعرفة العلمية (العلماء والباحثون)
+    </div>
+    <div class="tf-arrow">
+      <span class="tf-tag">التحويل الخارجي</span> ↓
+    </div>
+    <div class="tf-box" style="background:rgba(91,184,168,0.08); border-color:rgba(91,184,168,0.3);">
+      📚 المعرفة الواجبة للتعليم (مناهج، كتب مدرسية)
+    </div>
+    <div class="tf-arrow">
+      <span class="tf-tag">التحويل الداخلي</span> ↓
+    </div>
+    <div class="tf-box" style="background:rgba(139,127,212,0.08); border-color:rgba(139,127,212,0.3);">
+      🏫 المعرفة المُعلَّمة (ما يقوله المعلم في القسم)
+    </div>
+    <div class="tf-arrow">
+      <span class="tf-tag">التحويل الداخلي 2</span> ↓
+    </div>
+    <div class="tf-box" style="background:rgba(106,184,122,0.08); border-color:rgba(106,184,122,0.3);">
+      🧠 المعرفة المُتعلَّمة (ما يبنيه المتعلم — كفاءات)
+    </div>
+  </div>
+
+  <div class="feat-grid" style="margin-top:30px;">
+    <div class="feat-card c1 reveal">
+      <div class="feat-icon">🌐</div>
+      <h3 style="color:var(--accent1);">التحويل الخارجي</h3>
+      <p>يقوم به واضعو البرامج والباحثون والمختصون — تحويل المعرفة العامة إلى معرفة مناسبة لتعليمها في المدارس</p>
+    </div>
+    <div class="feat-card c2 reveal">
+      <div class="feat-icon">👨‍🏫</div>
+      <h3 style="color:var(--accent2);">التحويل الداخلي</h3>
+      <p>يقوم به المعلم — يكيّف المعرفة الواجبة مع ظروف قسمه، مستوى تلاميذه، الوسائل المتاحة والوقت المخصص</p>
+    </div>
+  </div>
+
+  <div style="margin-top:24px;" class="reveal">
+    <h3 style="margin-bottom:16px; font-size:1.1rem;">العمليات الأساسية للتحويل</h3>
+    <div class="feat-grid">
+      <div class="feat-card c3 reveal"><div class="feat-icon">👤</div><h3 style="color:var(--accent3);">اللاشخصنة</h3><p>إزالة الاهتمام بالظروف التي ظهرت فيها المعرفة أو اخترعت</p></div>
+      <div class="feat-card c4 reveal"><div class="feat-icon">📢</div><h3 style="color:var(--accent4);">الإشهار</h3><p>ما يمكن تدريسه — توضيح ما هو مطلوب تدريسه خلال السنة</p></div>
+      <div class="feat-card c5 reveal"><div class="feat-icon">🔀</div><h3 style="color:var(--accent5);">إزالة الإيهامية</h3><p>نظرة شاملة مبهمة تُبنى حولها المعرفة، تصبح معرفة منتقاة وموجهة</p></div>
+      <div class="feat-card c1 reveal"><div class="feat-icon">📅</div><h3 style="color:var(--accent1);">القابلية للبرمجة</h3><p>لا يمكن إدراج كل المحتويات — ما يُدرَّس يتم وفق درجة التعقيد</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- REPRESENTATIONS -->
+<section class="section">
+  <div class="reveal">
+    <div class="sec-eyebrow">المحور الرابع</div>
+    <h2 class="sec-title">التصورات أو التمثلات <span style="color:var(--accent1);">Les Représentations</span></h2>
+    <p class="sec-sub">المفاهيم المسبقة التي يحملها المتعلم قبل التعليم — قابلة للتطور لكن مقاومة للتغيير</p>
+  </div>
+
+  <div class="def-card reveal">
+    <div class="quote-mark">"</div>
+    <p>التمثلات هي الكيفية التي يوظف بها المتعلم معلوماته الشخصية السابقة لمواجهة مشكلة ما خلال وضعية ما. إنها نموذج تفسيري يبيّن الكيفية التي ينظم بها المتعلم المعطيات ليفهم العالم من حوله.</p>
+    <div class="source">— فضيلة حناش (2013)</div>
+  </div>
+
+  <div class="feat-grid" style="margin-top:20px;">
+    <div class="feat-card c2 reveal"><div class="feat-icon">🔄</div><h3 style="color:var(--accent2);">مقاومة للتغيير</h3><p>قابلة للتطور بالبطء لكنها تتعايش جنباً إلى جنب مع المعرفة العلمية في الذهن</p></div>
+    <div class="feat-card c1 reveal"><div class="feat-icon">🌐</div><h3 style="color:var(--accent1);">ذات طابع اجتماعي</h3><p>تتشكل عبر التجربة الاجتماعية والتفاعلات وليست مجرد مكتسب شخصي منعزل</p></div>
+    <div class="feat-card c4 reveal"><div class="feat-icon">📍</div><h3 style="color:var(--accent4);">تفسيرية</h3><p>تُوجّه المتعلم لفهم الواقع وتفسيره وفق رؤيته الخاصة، سواء كانت صحيحة أو خاطئة</p></div>
+  </div>
+
+  <div class="highlight-box reveal" style="margin-top:24px;">
+    <div class="hb-label">استراتيجية التعامل مع التصورات</div>
+    <p>يمكن للمعلم توظيف تصورات التلاميذ في ثلاث مراحل: <strong>قبل الدرس</strong> (رصد التصورات الأولية وتحديدها) ← <strong>أثناء الدرس</strong> (مواجهة التصورات الخاطئة بالوضعية المشكلة والتجربة) ← <strong>بعد الدرس</strong> (التقويم والتغذية الراجعة للتحقق من تغيّر التصور)</p>
+  </div>
+</section>
+
+<!-- OBSTACLES -->
+<section class="section">
+  <div class="reveal">
+    <div class="sec-eyebrow">المحور الخامس</div>
+    <h2 class="sec-title">العوائق التعليمية <span style="color:var(--accent1);">Les Obstacles Didactiques</span></h2>
+    <p class="sec-sub">كل ما يعيق تقدم المتعلم في مساره التعليمي أو يمنعه من تحقيق الأهداف</p>
+  </div>
+
+  <div class="obs-grid reveal">
+    <div class="obs-card obs-neg">
+      <div class="obs-icon">🚫</div>
+      <h4>العائق سلبياً</h4>
+      <p>يعيق التعلم ويجعل المعلم مصدراً للفشل والإخفاق والإحباط</p>
+    </div>
+    <div class="obs-card obs-pos">
+      <div class="obs-icon">✅</div>
+      <h4>العائق إيجابياً</h4>
+      <p>يحفّز التعلم ويدفعه — فعندما يأخذ التلميذ وضعه يبحث عن الحل ويبني معرفة جديدة</p>
+    </div>
+  </div>
+
+  <div style="margin-top:24px;" class="reveal">
+    <h3 style="margin-bottom:16px; font-size:1.1rem; color:var(--accent1);">أنواع العوائق التعليمية</h3>
+    <div class="accordion">
+      <div class="acc-item">
+        <div class="acc-head" onclick="toggleAcc(this)">① العوائق الإبستيمولوجية <span>+</span></div>
+        <div class="acc-body">
+          <p>مرتبطة بطبيعة المعرفة ذاتها. يُشير إليها Brousseau في إطار دراساته لصعوبات الرياضيات. ترجع إلى الخيارات البيداغوجية غير الملائمة. وقد يرتكبها التلميذ في مساره التعليمي.</p>
+          <ul>
+            <li>عدم تعلم المفاهيم السابقة — لم يتطرق إليها أصلاً أو بطريقة نظرية فاشلة</li>
+            <li>صعوبة تعلم المفاهيم السابقة بطريقة فعلية سليمة</li>
+          </ul>
+        </div>
+      </div>
+      <div class="acc-item">
+        <div class="acc-head" onclick="toggleAcc(this)">② العوائق السكولوجية <span>+</span></div>
+        <div class="acc-body">
+          <p>مرتبطة بالنضج المعرفي والنفسي للمتعلم. يرى Piaget أن التلميذ يتعامل مع العالم الخارجي من خلال مخططاته الذهنية السابقة. ترتبط بالمرحلة العمرية ومستوى النضج المعرفي والعاطفي.</p>
+          <ul>
+            <li>أسباب إبستيمولوجية — اختيار أسلوب تربوي غير ملائم</li>
+            <li>أسباب سيكولوجية — ارتباط التلاميذ بالمعرف السابق</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div style="margin-top:30px;" class="reveal">
+    <h3 style="margin-bottom:16px; font-size:1.1rem;">خصائص العائق التعليمي</h3>
+    <div class="factor-list">
+      <div class="factor-item"><div class="factor-num">١</div><p><strong>الطابع الداخلي:</strong> يصطدم بما هو أمامه في الفكر نفسه لا في الكلمات</p></div>
+      <div class="factor-item"><div class="factor-num">٢</div><p><strong>السهولة الظاهرية:</strong> قبل أن يُشكّل العائق، يمنح التلميذ سهولة ليتعلم نفسه</p></div>
+      <div class="factor-item"><div class="factor-num">٣</div><p><strong>الطابع الوضعي:</strong> واقع الأمر أن العائق ليس هو الفراغ الذي يخلفه الجهل</p></div>
+      <div class="factor-item"><div class="factor-num">٤</div><p><strong>طابع الازدواجية:</strong> يحمل العائق أنماط الازدواجية الإزدواجية الضرورية</p></div>
+      <div class="factor-item"><div class="factor-num">٥</div><p><strong>تعددية الشكل:</strong> يجب تحويل العائق إلى أشياء حسية حتى يمكن حصره وتحديده</p></div>
+      <div class="factor-item"><div class="factor-num">٦</div><p><strong>الطابع التراجعي:</strong> لا يمكن التعرف على الأخطاء إلا بعد الوقوع فيها</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- GOAL-OBSTACLE -->
+<section class="section">
+  <div class="reveal">
+    <div class="sec-eyebrow">المحور السادس</div>
+    <h2 class="sec-title">الهدف العائق <span style="color:var(--accent1);">Le But-Obstacle</span></h2>
+    <p class="sec-sub">مفهوم أدخله Ferdinand.J (1986) — جعل العائق نفسه هدفاً تعليمياً يسعى المتعلم لتجاوزه</p>
+  </div>
+
+  <div class="highlight-box reveal">
+    <div class="hb-label">الفكرة الأساسية</div>
+    <p>العوائق يمكن أن تُساعد على تحفيز التعلم واستغلالها. ويجمع التعليميون مبدأ استغلال العوائق في سياق التعليم، كمحاور أساسية في بناء العمل التعليمي. ومن هذه الأفكار <strong>الهدف العائق</strong> الذي يقترح جعل العائق هدفاً تعليمياً منطلقاً، لاستغلاله في بناء الوضعيات التعليمية.</p>
+  </div>
+
+  <div class="feat-grid reveal">
+    <div class="feat-card c1"><div class="feat-icon">①</div><h3 style="color:var(--accent1);">رصد العوائق</h3><p>من خلال تحليل المادة وتحليل أعمال التلاميذ التي تظهر التصورات الخاطئة</p></div>
+    <div class="feat-card c2"><div class="feat-icon">②</div><h3 style="color:var(--accent2);">تحديد مسار التعلم</h3><p>تحديد التقدم التعليمي (تدرج المفاهيم)</p></div>
+    <div class="feat-card c3"><div class="feat-icon">③</div><h3 style="color:var(--accent3);">تحديد العوائق القابلة للاجتياز</h3><p>تحديد العائق القابل للاجتياز بمراعاة مستوى التلميذ</p></div>
+    <div class="feat-card c4"><div class="feat-icon">④</div><h3 style="color:var(--accent4);">تحديد الهدف التعليمي</h3><p>تحديد الهدف التعليمي انطلاقاً من هذا الهدف العائق</p></div>
+    <div class="feat-card c5"><div class="feat-icon">⑤</div><h3 style="color:var(--accent5);">تصنيف الهدف ورسم الاستراتيجيات</h3><p>تصنيفه وفق صنافة ما، ورسم استراتيجيات لتحقيقه</p></div>
+    <div class="feat-card c1"><div class="feat-icon">⑥</div><h3 style="color:var(--accent1);">اقتراح العلاج</h3><p>اقتراح العلاج المناسب لتجاوز هذا العائق وبلوغ الهدف</p></div>
+  </div>
+</section>
+
+<!-- ════════════════════════════════════ CHAPTER 3 ════════════════════════════════════ -->
+<div id="ch3" class="chapter-banner chapter-banner2">
+  <div style="position:relative;">
+    <div class="sec-eyebrow" style="justify-content:center; margin-bottom:14px; color:var(--accent2);">الفصل الثالث</div>
+    <h2>تعلّم المفهوم</h2>
+    <p>تعريف المفهوم · خصائصه · أنواعه · طرق تعلمه · الأخطاء الشائعة · الاستراتيجيات</p>
+  </div>
+</div>
+
+<section class="section ch3">
+  <div class="reveal">
+    <div class="sec-eyebrow">تعريف المفهوم</div>
+    <h2 class="sec-title">ما هو <span style="color:var(--accent2);">المفهوم؟</span></h2>
+  </div>
+
+  <div class="feat-grid reveal">
+    <div class="feat-card c2">
+      <div class="feat-icon">🧠</div>
+      <h3>الديب (1986)</h3>
+      <p>عملية عقلية يقوم بها المتعلم لاستنتاج العلاقات بين مجموعة من المثيرات</p>
+    </div>
+    <div class="feat-card c2">
+      <div class="feat-icon">🔖</div>
+      <h3>خليل يوسف الخليلي (1995)</h3>
+      <p>مصطلح يشير للخصائص المشتركة لمجموعة من الأشياء أو الأحداث، ويعطي التصور اسماً أو مقترحاً</p>
+    </div>
+    <div class="feat-card c2">
+      <div class="feat-icon">💡</div>
+      <h3>بوبكر باجي (د.ت)</h3>
+      <p>ما يتكون لدى الفرد من معنى وفهم يرتبط بكلمة أو عبارة أو عملية معينة — يشمل الاسم، المعنى، الدلالة الاصطلاحية</p>
+    </div>
+  </div>
+
+  <div class="highlight-box reveal" style="margin-top:24px; border-color:rgba(91,184,168,0.3);">
+    <div class="hb-label" style="background:var(--accent2);">تنبّه مهم</div>
+    <p>المفهوم ليس <strong>الاسم أو الرمز أو اللفظة</strong> — وإنما <strong>ما يرتبط بالكلمة من معنى وفهم</strong>. فالبلمعة هي اسم المفهوم وليس المفهوم ذاته.</p>
+  </div>
+</section>
+
+<!-- PROPERTIES -->
+<section class="section ch3">
+  <div class="reveal">
+    <div class="sec-eyebrow">خصائص المفهوم</div>
+    <h2 class="sec-title">خصائص <span style="color:var(--accent2);">المفهوم العلمي</span></h2>
+  </div>
+
+  <div class="feat-grid reveal">
+    <div class="feat-card c2"><div class="feat-icon">🔭</div><h3>التجريد</h3><p><strong>مستوى أول:</strong> مفاهيم حسية (الكرسي، الطاولة، الحرارة)<br><strong>مستوى ثانٍ:</strong> مفاهيم ذهنية (الديمقراطية، الذكاء، DNA)</p></div>
+    <div class="feat-card c1"><div class="feat-icon">🏗️</div><h3>التعقد</h3><p>المفاهيم المعقدة تتضمن عدداً كبيراً من الأبعاد والدلالات (كالذرة، المجتمع، الأسرة، المساجد)</p></div>
+    <div class="feat-card c4"><div class="feat-icon">🎯</div><h3>تمركز الأبعاد</h3><p>بعض المفاهيم لها بُعد مركزي وأبعاد ثانوية متساوية (كالطفل: الحجم بُعد مركزي)</p></div>
+    <div class="feat-card c3"><div class="feat-icon">🌐</div><h3>التعميم</h3><p>لا ينطبق على شيء واحد أو موقف واحد بل ينطبق على مجموعة من الأشياء أو المواقف</p></div>
+    <div class="feat-card c5"><div class="feat-icon">🔍</div><h3>التمايز (التمييز)</h3><p>يصنّف الأشياء والمواقف ويميّز بينها. تمايز الكلب كبير (كوخ، منزل، شقة) والمطر قليل</p></div>
+  </div>
+</section>
+
+<!-- TYPES -->
+<section id="types" class="section ch3">
+  <div class="reveal">
+    <div class="sec-eyebrow">أنواع المفاهيم</div>
+    <h2 class="sec-title">أنواع <span style="color:var(--accent2);">المفاهيم العلمية</span></h2>
+    <p class="sec-sub">حدّدها كل من سمية حميل (2020)، علي فارس (2018)، سلام بوجمعة (2012)، بوبكر باجي (د.ت)</p>
+  </div>
+
+  <div class="type-grid reveal">
+    <div class="type-card">
+      <div class="tc-num">01</div>
+      <h4>المفاهيم الحسية</h4>
+      <p>تُدرك بالحواس عن طريق التمييز بين الصلب والسائل</p>
+      <span class="example">فوق · تحت · صلب</span>
+    </div>
+    <div class="type-card">
+      <div class="tc-num">02</div>
+      <h4>المفاهيم المجردة</h4>
+      <p>غير حسية، تُدرك بالألفاظ أو الرموز أو الصيغ الرياضية</p>
+      <span class="example">الطول · الصدق · الوفاء</span>
+    </div>
+    <div class="type-card">
+      <div class="tc-num">03</div>
+      <h4>المفاهيم الاقترانية</h4>
+      <p>تشير إلى صفتين علاقتين أو أكثر — يجب توافر الخصائص <strong>معاً</strong> بـ"و"</p>
+      <span class="example">المادة: ثقل + يُدرَك بالحواس + يشغل حيزاً</span>
+    </div>
+    <div class="type-card">
+      <div class="tc-num">04</div>
+      <h4>المفاهيم غير الاقترانية</h4>
+      <p>تطبيق صفات علاقتية منفصلة بـ"أو" — تعريف الاقتراني يشمل أكثر من صفة واحدة</p>
+      <span class="example">الحمض: ريبية ARN أو ريبية ADN</span>
+    </div>
+    <div class="type-card">
+      <div class="tc-num">05</div>
+      <h4>المفاهيم العلاقتية</h4>
+      <p>تربط العلاقة بين مفهومين أو أكثر من مكوناته لتُشكّل مفهوماً جديداً</p>
+      <span class="example">الكثافة · السرعة · المسافة في الزمن</span>
+    </div>
+    <div class="type-card">
+      <div class="tc-num">06</div>
+      <h4>المفاهيم العملية</h4>
+      <p>ليست تطبيقية ولا تجريبية — تعريفها يبدأ بـ"عملية"</p>
+      <span class="example">التنفس · التكاثر · الهضم · التغذي</span>
+    </div>
+    <div class="type-card">
+      <div class="tc-num">07</div>
+      <h4>المفاهيم التصنيفية</h4>
+      <p>توضع في مجموعات تشترك في نفس الصفات — الهالوجينات، المملكة، الفصيلة</p>
+      <span class="example">الكلور · الألومنيوم · الهالوجينات</span>
+    </div>
+  </div>
+</section>
+
+<!-- SCIENTIFIC KNOWLEDGE -->
+<section class="section ch3">
+  <div class="reveal">
+    <div class="sec-eyebrow">المعرفة العلمية</div>
+    <h2 class="sec-title">أشكال <span style="color:var(--accent2);">المعرفة العلمية</span></h2>
+    <p class="sec-sub">يُصنّفها علي فارس (2022) إلى 5 أشكال أساسية</p>
+  </div>
+
+  <div class="table-wrap reveal">
+    <table class="concept-table">
+      <thead>
+        <tr>
+          <th>الشكل</th>
+          <th>التعريف</th>
+          <th>مثال</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong style="color:var(--accent2);">① الحقائق العلمية</strong></td>
+          <td>غير قابلة للتعميم — لا تتضمن أسماء العلماء وتواريخهم. استفهاماتها مباشرة: كم؟ أين؟ من؟ متى؟</td>
+          <td><span class="badge">أسماء العلماء</span></td>
+        </tr>
+        <tr>
+          <td><strong style="color:var(--accent1);">② المفاهيم العلمية</strong></td>
+          <td>ما يتكون لدى الفرد من معنى وفهم يرتبط بكلمة أو عبارة معينة</td>
+          <td><span class="badge">التأكسد، الخلية</span></td>
+        </tr>
+        <tr>
+          <td><strong style="color:var(--accent4);">③ المبادئ والتعميمات</strong></td>
+          <td>جُمل علمية واسعة تتضمن الحقائق العلمية — لها صلة الشمول والتعميم</td>
+          <td><span class="badge">الثدييات لها أجداء حية</span></td>
+        </tr>
+        <tr>
+          <td><strong style="color:var(--accent3);">④ القوانين العلمية</strong></td>
+          <td>لفظ صحيح يتضمن التعميم — رمزية أو لفظية، ثابتة لمدة زمنية طويلة نسبياً</td>
+          <td><span class="badge">قانون نيوتن في الحركة</span></td>
+        </tr>
+        <tr>
+          <td><strong style="color:var(--accent5);">⑤ النظريات العلمية</strong></td>
+          <td>مجموعة من التصورات والأفكار المترابطة تُفسّر ظاهرة معينة</td>
+          <td><span class="badge">نظرية التطور</span></td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<!-- ERRORS -->
+<section class="section ch3">
+  <div class="reveal">
+    <div class="sec-eyebrow">الأخطاء الشائعة</div>
+    <h2 class="sec-title">الأخطاء الشائعة في <span style="color:var(--accent2);">تعلم المفاهيم</span></h2>
+    <p class="sec-sub">يذكرها كل من سمية حميل (2020) وبوبكر باجي (د.ت)</p>
+  </div>
+
+  <div class="err-grid reveal">
+    <div class="err-card">
+      <h4>① النقص في التعريف</h4>
+      <p>إعطاء جزء غير كامل من الدلالة اللفظية للمفهوم العلمي — مثلاً: الخلية: وحدة بناء الكائن الحي (بدون: وحدة بناء ووظيفة وراثة)</p>
+    </div>
+    <div class="err-card">
+      <h4>② التسرع في التعميم</h4>
+      <p>الاعتماد على صفة واحدة موجودة في الفرد أو الجماعة — مثلاً: الطيور هي كل الحيوانات التي تطير. والبكتيريا هي كل الكائنات الدقيقة</p>
+    </div>
+    <div class="err-card">
+      <h4>③ الخلط بين المفاهيم</h4>
+      <p>خلط بين المفاهيم المتقاربة في الألفاظ:</p>
+      <p style="margin-top:8px;"><strong>متقاربة:</strong> الوزن الذري/العدد الذري · سكر العنب/سكر الفواكه</p>
+      <p style="margin-top:6px;"><strong>متقابلة:</strong> مفطال البذور/مرآة البذور · أكسدة/إرجاع</p>
+    </div>
+  </div>
+</section>
+
+<!-- DIFFICULTIES -->
+<section class="section ch3">
+  <div class="reveal">
+    <div class="sec-eyebrow">صعوبات تعلم المفاهيم</div>
+    <h2 class="sec-title">صعوبات <span style="color:var(--accent2);">تعلم المفاهيم العلمية</span></h2>
+  </div>
+  <div class="factor-list reveal">
+    <div class="factor-item"><div class="factor-num" style="background:rgba(91,184,168,0.15); color:var(--accent2);">١</div><p><strong>طبيعة المفهوم العلمي:</strong> البسيط والمحسوس سهل، المعقد والمجرد صعب. منها مفاهيم وسيطية (النجوم، الأرض، الشمس، الضوء) ومنها مفاهيم غير محسوسة تصل إلى الصغر المتناهي (الإلكترون، الذرة، الجزيئة)</p></div>
+    <div class="factor-item"><div class="factor-num" style="background:rgba(91,184,168,0.15); color:var(--accent2);">٢</div><p><strong>النقص في الخلفية المعرفية:</strong> يتدرج من البسيط إلى المعقد من درس إلى آخر. التلميذ الذي يمتلك المفاهيم البسيطة السابقة يتمكن من تعلم المفاهيم الجديدة بشكل صحيح</p></div>
+    <div class="factor-item"><div class="factor-num" style="background:rgba(91,184,168,0.15); color:var(--accent2);">٣</div><p><strong>النقص في الخلفية الثقافية:</strong> إذا كان المتعلم لا يتوسع في القراءات العلمية، لا يناقش، لا يميل علمياً — هذا لا يُنتظر منه أن يكتسب المفاهيم العلمية بشكل صحيح</p></div>
+  </div>
+</section>
+
+<!-- LEARNING METHODS -->
+<section class="section ch3">
+  <div class="reveal">
+    <div class="sec-eyebrow">طرق تعلم المفهوم</div>
+    <h2 class="sec-title">طرق <span style="color:var(--accent2);">تعلم المفهوم</span></h2>
+    <p class="sec-sub">يُشير نوح عباس الموسوي (2015) إلى 4 طرق</p>
+  </div>
+  <div class="feat-grid reveal">
+    <div class="feat-card c2"><div class="feat-icon">🔬</div><h3>بالتمييز</h3><p>تتعلم المفاهيم الكثير من الخبرة بفعل القدرة على تجريد الخواص الأساسية للأشياء التي تندرج تحت المفاهيم المختلفة</p></div>
+    <div class="feat-card c1"><div class="feat-icon">📖</div><h3>بالسياق</h3><p>قد تعرفنا بناء كلمة لا نعرف معناها، ولكن رؤيتنا لها في استعمالات مختلفة تُساعد في تعلم معناها وتكوين مفهوم لها</p></div>
+    <div class="feat-card c4"><div class="feat-icon">📝</div><h3>بالتعريف</h3><p>الاطلاع على تعريف المفهوم يُسهل اكتسابه. والتعريف يكون عادةً بالإشارة أو بالمرادف أو بالضد أو بجملة أو بعبارة</p></div>
+    <div class="feat-card c5"><div class="feat-icon">📊</div><h3>بالتصنيف</h3><p>أي بوضع الخواص العامة المتجانسة في فئة واحدة متميزة عن غيرها — تصنيف الكائنات الحية إلى مملكات وأجناس وأنواع</p></div>
+  </div>
+</section>
+
+<!-- IMPORTANCE -->
+<section class="section ch3">
+  <div class="reveal">
+    <div class="sec-eyebrow">أهمية تعلم المفاهيم</div>
+    <h2 class="sec-title">لماذا <span style="color:var(--accent2);">تعلم المفاهيم مهم؟</span></h2>
+    <p class="sec-sub">وضّح مصطفى منصور (2014) أهمية تعلم المفاهيم من خلال ما يأتي</p>
+  </div>
+  <div class="imp-list reveal">
+    <div class="imp-item"><div class="imp-dot" style="background:var(--accent2);"></div><p>تُساعد تعلم المفاهيم على <strong>تسهيل التعلم واختصاره</strong></p></div>
+    <div class="imp-item"><div class="imp-dot" style="background:var(--accent2);"></div><p>تُساعد المفاهيم على <strong>فهم التلاميذ للمادة الدراسية</strong> من خلال الربط بين الحقائق العلمية المختلفة، وبالتالي يُسهّل تعلمها ويزداد فهم للمادة التي يدرسونها</p></div>
+    <div class="imp-item"><div class="imp-dot" style="background:var(--accent2);"></div><p>تُساعد المفاهيم على <strong>التعامل الجيد مع المشكلات</strong></p></div>
+    <div class="imp-item"><div class="imp-dot" style="background:var(--accent2);"></div><p>تُقدّم المفاهيم وجهة نظر واحدة <strong>للحقيقة والواقع</strong> الذي يعيش فيه التلميذ — تزوده بالمعلومات في الإدراك والتصنيف والتمييز لتفسير ما يحصل في البيئة المحيطة</p></div>
+    <div class="imp-item"><div class="imp-dot" style="background:var(--accent2);"></div><p>تُساعد التلميذ على <strong>اكتساب الاهتمامات والميول العلمية</strong> بطريقة وظيفية</p></div>
+    <div class="imp-item"><div class="imp-dot" style="background:var(--accent2);"></div><p>تُساعد المفاهيم في <strong>انتقال أثر التعلم</strong> للمواقف التعليمية الأخرى الجديدة</p></div>
+  </div>
+</section>
+
+<!-- STRATEGIES -->
+<section id="strategies" class="section ch3">
+  <div class="reveal">
+    <div class="sec-eyebrow">استراتيجيات بناء المفاهيم</div>
+    <h2 class="sec-title">استراتيجيات <span style="color:var(--accent2);">بناء المفاهيم</span></h2>
+    <p class="sec-sub">أبرز النماذج المُيسِّرة لعملية تعلم المفهوم وأكثرها شعبية في التعليم</p>
+  </div>
+
+  <div class="strat-wrap reveal">
+    <div class="strat-card" style="border-top:3px solid var(--accent1);">
+      <div class="sc-num">01</div>
+      <h3 style="color:var(--accent1);">① نموذج هيلدا طابا</h3>
+      <p style="color:var(--muted); font-size:0.9rem; margin-bottom:16px;">اقترحت أن التفكير عملية تفاعل بين عقل المتعلم والمعلومات — التفكير الاستقرائي</p>
+      <ol>
+        <li><strong>تشكيل المفهوم:</strong> تحديد أو حصر البيانات ← تجميع البيانات (التصنيف) ← وضع أسماء أو رموز للمجموعات المصنفة (التسمية)</li>
+        <li><strong>تفسير البيانات:</strong> عملية تفسير الفقرات ← الاستنتاج ← التعميم والذهاب إلى مفهوم</li>
+        <li><strong>تطبيق المبادئ:</strong> التنبؤ بالنتائج ووضع الفرضيات ← توضيح التنبؤات وتبرير الفرضيات ← التحقق من التنبؤات والفرضيات</li>
+      </ol>
+    </div>
+
+    <div class="strat-card" style="border-top:3px solid var(--accent2);">
+      <div class="sc-num">02</div>
+      <h3 style="color:var(--accent2);">② نموذج ميرل وتنسون</h3>
+      <p style="color:var(--muted); font-size:0.9rem; margin-bottom:16px;">يُوضّح عبد الله المحرزي (1999) خطوات هذا النموذج كمايلي</p>
+      <ol>
+        <li>تحديد المفهوم — مثل التركيب الضوئي أو الفسفرة التأكسدية أو الدالة اللوغاريتمية</li>
+        <li>تحديد الصفات الأساسية أو السمات الصلة ذات الصلة بالمفهوم وتمييزها عن غيره</li>
+        <li>تحديد الصفات المتغيرة — الصفات التي يشترك فيها المفهوم المحدد مع غيره، وليست صفات أساسية تميزه عن غيره تماماً</li>
+        <li>تعريف المفهوم على أساس الصفات الأساسية وعلاقاتها ببعض البعض، أما الصفات المتغيرة فهي غير ضرورية</li>
+      </ol>
+    </div>
+
+    <div class="strat-card" style="border-top:3px solid var(--accent4);">
+      <div class="sc-num">03</div>
+      <h3 style="color:var(--accent4);">③ استراتيجية خرائط المفاهيم</h3>
+      <p style="color:var(--muted); font-size:0.9rem; margin-bottom:16px;">يُعرّفها خليل يوسف الخليلي (1995) بأنها أداة لتمثيل المعاني وتهدف إلى تمثيل العلاقات بين المفاهيم</p>
+      <ul>
+        <li>أداة لتشخيص الأخطاء المفاهيمية وتصويبها</li>
+        <li>تُساعد التعلمين والمعلمين على التركيز على الأفكار الرئيسية</li>
+        <li>أداة تقويمية فعالة في معرفة تنظيم البنية المعرفية للمتعلمين</li>
+        <li>تُقدّم ملخصاً مكثفاً للمادة الدروسة</li>
+        <li>تُبيّن مدى فهم المتعلمين للمفاهيم وطبيعة العلاقات بينها</li>
+        <li>تُؤكد على التعلم القائم على المعنى القائم على الفهم والإدراك</li>
+        <li>تُسهم في النشاط الابداعي للمتعلمين</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- FACTORS -->
+<section class="section ch3">
+  <div class="reveal">
+    <div class="sec-eyebrow">العوامل المؤثرة</div>
+    <h2 class="sec-title">العوامل المؤثرة في <span style="color:var(--accent2);">تعلم المفهوم</span></h2>
+    <p class="sec-sub">يُحدّد عبد المجيد النشواتي (2003) هذه العوامل</p>
+  </div>
+  <div class="factor-list reveal">
+    <div class="factor-item"><div class="factor-num" style="background:rgba(91,184,168,0.15); color:var(--accent2);">١</div><p><strong>الأمثلة واللاأمثلة:</strong> اللاأمثلة أكثر تأثيراً في التعلم من الأمثلة — يجب إغناء الوضع التعليمي بالشواهد الإيجابية أكثر، واستعمال الشواهد السلبية لا ضرورة إلا للضرورة</p></div>
+    <div class="factor-item"><div class="factor-num" style="background:rgba(91,184,168,0.15); color:var(--accent2);">٢</div><p><strong>الصفات العلاقتية واللاعلاقتية:</strong> يتم تعلم المفهوم بشكل جيد عندما يتمكن التلميذ من تحديد الصفات العلاقتية للمفهوم واستبعاد الصفات اللاعلاقتية له</p></div>
+    <div class="factor-item"><div class="factor-num" style="background:rgba(91,184,168,0.15); color:var(--accent2);">٣</div><p><strong>وضوح المفهوم وطبيعته:</strong> تعلم المفاهيم الحسية المادية أسهل من تعلم المفاهيم المجردة — مفهوم سيارة، شجرة، حرية أسهل تعلماً على مفهوم (عدالة، حرية ...)</p></div>
+    <div class="factor-item"><div class="factor-num" style="background:rgba(91,184,168,0.15); color:var(--accent2);">٤</div><p><strong>التغذية الراجعة (المرتدة):</strong> تُشير إلى المعلومات التي يتلقاها المتعلم عموماً — إن تزويد المتعلم بكلمة (صح) أو (خطأ) لا تكفي لتعلم المفهوم، لكن يجب أن تتضمن المعلومات التي يتلقاها المتعلم</p></div>
+    <div class="factor-item"><div class="factor-num" style="background:rgba(91,184,168,0.15); color:var(--accent2);">٥</div><p><strong>الخبرات المباشرة والبديلة:</strong> التعلم على الخبرات المباشرة (الحواس الخمس) القائمة على الخبرات الميدانية يكون مستوى تعلم المفاهيم بشكل أكبر</p></div>
+    <div class="factor-item"><div class="factor-num" style="background:rgba(91,184,168,0.15); color:var(--accent2);">٦</div><p><strong>الخبرات السابقة للمتعلم:</strong> يتأثر تعلم المفهوم بمعلومات التلميذ ومفاهيمه السابقة — يتراكم بناء المعلومات على أساس تتابع وتداخل الخبرات السابقة</p></div>
+  </div>
+</section>
+
+<!-- FINAL SUMMARY -->
+<section class="section">
+  <div class="summary-wrap reveal">
+    <h2>خلاصة الفصلين 📚</h2>
+    <p>الفصل الثاني يُعرّفنا بالمفاهيم التعليمية الأساسية — المثلث الديداكتيكي الذي يربط المعلم والمتعلم والمعرفة، والعقد الديداكتيكي الضمني بينهما، والتحويل الديداكتيكي الذي يحوّل المعرفة العلمية إلى قابلة للتدريس، والتصورات الأولية والعوائق التعليمية التي تواجه المتعلم في بناء معرفته. أما الفصل الثالث فيُعمّق فهمنا لطبيعة المفهوم وأنواعه وكيفية تعلمه وأهميته واستراتيجيات بنائه.</p>
+    <div class="sum-cards">
+      <div class="sum-card">
+        <div class="sum-icon">🔺</div>
+        <h4>المثلث الديداكتيكي</h4>
+        <p>3 أقطاب: معلم، متعلم، معرفة — 3 محاور تربطها</p>
+      </div>
+      <div class="sum-card">
+        <div class="sum-icon">📋</div>
+        <h4>العقد الديداكتيكي</h4>
+        <p>ضمني، لاتماثلي، متناقض — الخرق يُعيق التعلم</p>
+      </div>
+      <div class="sum-card">
+        <div class="sum-icon">🔄</div>
+        <h4>التحويل الديداكتيكي</h4>
+        <p>خارجي (البرامج) ← داخلي (المعلم) ← مُتعلَّم</p>
+      </div>
+      <div class="sum-card">
+        <div class="sum-icon">🧠</div>
+        <h4>التصورات والعوائق</h4>
+        <p>مسبقة، مقاومة للتغيير، يمكن توظيفها إيجابياً</p>
+      </div>
+      <div class="sum-card">
+        <div class="sum-icon">💡</div>
+        <h4>7 أنواع من المفاهيم</h4>
+        <p>حسية، مجردة، اقترانية، غير اقترانية، علاقتية، عملية، تصنيفية</p>
+      </div>
+      <div class="sum-card">
+        <div class="sum-icon">🗺️</div>
+        <h4>3 استراتيجيات</h4>
+        <p>طابا، ميرل وتنسون، خرائط المفاهيم</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-logo">📚 ملخص الامتحان</div>
+  <p>الفصل الثاني: المفاهيم التعليمية · الفصل الثالث: تعلم المفهوم</p>
+  <p style="margin-top:8px; font-size:0.78rem;">بالتوفيق في امتحانك ✨</p>
+</footer>
+
+<script>
+// Accordion
+function toggleAcc(head) {
+  const item = head.parentElement;
+  const wasOpen = item.classList.contains('open');
+  document.querySelectorAll('.acc-item').forEach(i => i.classList.remove('open'));
+  if (!wasOpen) item.classList.add('open');
+}
+
+// Reveal on scroll
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach((entry, i) => {
+    if (entry.isIntersecting) {
+      setTimeout(() => entry.target.classList.add('visible'), i * 60);
+      observer.unobserve(entry.target);
+    }
+  });
+}, { threshold: 0.08 });
+document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+</script>
+</body>
+</html>
